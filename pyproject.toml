@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medseg-metrics"
+version = "0.1.0"
+description = "Segmentation metrics for medical images: Dice, IoU, HD95, ASSD and volume, per label, in millimetres."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Amina Bouzid" }]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "SimpleITK>=2.2"]
+keywords = ["medical imaging", "segmentation", "evaluation", "dice", "hausdorff", "nifti"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.5", "matplotlib>=3.6"]
+
+[project.scripts]
+medseg-metrics = "medseg_metrics.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/amina-bzd/medseg-metrics"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
