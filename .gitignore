@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Medical images and data: never commit them
+data/
+*.nii
+*.nii.gz
+*.dcm
+*.mha
+*.mhd
+*.raw
+*.nrrd
+*.csv
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
